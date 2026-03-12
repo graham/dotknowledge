@@ -550,6 +550,109 @@ Error messages, stack traces, links, or anything else worth capturing.
 
 ---
 
+## Module Template
+
+**When to use:** A library, package, framework, or SDK that you import or depend on -- NOT a service you deploy (use `system` for that), NOT a concept or pattern (use `topic` for that).
+
+**Filename:** `modules/package-name.md`
+
+```markdown
+---
+type: module
+name: Module Name
+package: ""              # import path or package name (e.g. "lodash", "@anthropic-ai/sdk", "internal/auth")
+version: ""              # version currently in use (e.g. "4.17.21", "^3.0.0")
+language: ""             # primary language (e.g. "typescript", "python", "go")
+scope: external          # internal | external
+repo: ""                 # repository URL (for internal modules) or npm/pypi/crates page
+tags: []
+related: []
+last-updated: YYYY-MM-DD
+---
+
+# Module Name
+
+## Overview
+What this module does and why we use it.
+
+## Installation / Setup
+How to install or configure it in our codebase.
+
+## Key API
+The most-used functions, classes, or methods:
+- `functionName(args)` -- what it does
+- `ClassName` -- what it represents
+
+## Usage Patterns
+Common patterns for how we use this module:
+
+```language
+// example code
+```
+
+## Configuration
+Relevant config options, environment variables, or initialization steps.
+
+## Gotchas / Caveats
+Things that trip people up or known issues:
+-
+
+## Alternatives
+Other modules considered or available for the same purpose:
+- Alternative -- why we didn't choose it
+
+## Change Log
+Notable version changes or migration notes:
+- YYYY-MM-DD:
+```
+
+---
+
+## Snippet Template
+
+**When to use:** A small, reusable, copy-pasteable code fragment, command recipe, or config pattern. If it grows beyond ~50 lines of explanation, it should probably be a `topic` instead.
+
+**Filename:** `snippets/descriptive-name.md`
+
+```markdown
+---
+type: snippet
+name: Snippet Name
+language: ""             # e.g. "bash", "typescript", "python", "yaml"
+scope: ""                # what this applies to (e.g. "deployment", "testing", "debugging")
+tags: []
+related: []
+last-updated: YYYY-MM-DD
+---
+
+# Snippet Name
+
+## Description
+One or two lines explaining what this snippet does and when to use it.
+
+## Code
+
+```language
+# the snippet itself
+```
+
+## Usage
+When and how to use this snippet -- context, prerequisites, where to run it.
+
+## Variants
+Alternative versions for different situations:
+
+### Variant Name
+```language
+# variant code
+```
+
+## Notes
+Caveats, gotchas, or additional context.
+```
+
+---
+
 ## Tips for Good Entries
 
 **Be specific over vague.** "Knows Kubernetes" is less useful than "Set up our production cluster in GKE in 2023, good resource for node pool sizing."

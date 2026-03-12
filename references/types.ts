@@ -222,6 +222,44 @@ const planFrontmatter = type({
   "affected-files": "string[]",
 });
 
+// ── Module ──────────────────────────────────────────────────────────────────
+
+type ModuleScope = "internal" | "external";
+
+interface ModuleFrontmatter extends BaseFrontmatter {
+  type: "module";
+  package: string;
+  version: string;
+  language: string;
+  scope: ModuleScope;
+  repo: string;
+}
+
+const moduleFrontmatter = type({
+  ...baseFrontmatter,
+  type: "'module'",
+  package: "string",
+  version: "string",
+  language: "string",
+  scope: "'internal' | 'external'",
+  repo: "string",
+});
+
+// ── Snippet ─────────────────────────────────────────────────────────────────
+
+interface SnippetFrontmatter extends BaseFrontmatter {
+  type: "snippet";
+  language: string;
+  scope: string;
+}
+
+const snippetFrontmatter = type({
+  ...baseFrontmatter,
+  type: "'snippet'",
+  language: "string",
+  scope: "string",
+});
+
 // ── Index ────────────────────────────────────────────────────────────────────
 
 interface IndexFrontmatter {
@@ -248,6 +286,8 @@ type KnowledgeEntityType =
   | "meeting-series"
   | "link"
   | "plan"
+  | "module"
+  | "snippet"
   | "index";
 
 type KnowledgeFrontmatter =
@@ -262,6 +302,8 @@ type KnowledgeFrontmatter =
   | MeetingSeriesFrontmatter
   | LinkFrontmatter
   | PlanFrontmatter
+  | ModuleFrontmatter
+  | SnippetFrontmatter
   | IndexFrontmatter;
 
 // ── Exports ──────────────────────────────────────────────────────────────────
@@ -279,6 +321,8 @@ export type {
   MeetingSeriesFrontmatter,
   LinkFrontmatter,
   PlanFrontmatter,
+  ModuleFrontmatter,
+  SnippetFrontmatter,
   IndexFrontmatter,
   KnowledgeEntityType,
   KnowledgeFrontmatter,
@@ -288,6 +332,7 @@ export type {
   LinkStatus,
   PlanStatus,
   PlanPriority,
+  ModuleScope,
 };
 
 export {
@@ -302,5 +347,7 @@ export {
   meetingSeriesFrontmatter,
   linkFrontmatter,
   planFrontmatter,
+  moduleFrontmatter,
+  snippetFrontmatter,
   indexFrontmatter,
 };

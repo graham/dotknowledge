@@ -93,6 +93,16 @@ function splitSuggestion(meta, lineCount, relPath) {
     case 'responsibility':
       suggestions.push(`Split into sub-area files within a directory: responsibilities/${name}/`);
       break;
+    case 'module':
+      suggestions.push(`Split ${name}.md into a directory: ${dir}/${name}/`);
+      suggestions.push(`  → ${dir}/${name}/overview.md  (Overview, Installation)`);
+      suggestions.push(`  → ${dir}/${name}/api.md  (Key API reference)`);
+      suggestions.push(`  → ${dir}/${name}/patterns.md  (Usage patterns, configuration)`);
+      break;
+    case 'snippet':
+      suggestions.push(`Split into individual snippet files in snippets/`);
+      suggestions.push(`  → Extract each variant or recipe into its own file`);
+      break;
     default:
       suggestions.push(`Consider splitting into a directory: ${dir}/${name}/`);
       suggestions.push(`  → Extract logical sections into separate files`);

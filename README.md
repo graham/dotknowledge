@@ -8,7 +8,7 @@ Knowledge Keeper gives Claude Code a structured memory system that persists acro
 
 ## Key features
 
-- **11 entity types** -- people, events, topics, responsibilities, facts, decisions, projects, systems, meeting series, links, and deferred execution plans
+- **13 entity types** -- people, events, topics, responsibilities, facts, decisions, projects, systems, meeting series, links, deferred execution plans, modules (libraries/packages/SDKs), and snippets (reusable code fragments)
 - **Inbox-first capture** -- new knowledge goes to `_inbox.md` immediately, no searching or template-fitting required. Filing happens in a separate processing step.
 - **Drop directory** -- `_drops/` accepts one-file-per-entry inputs from external tools (CI hooks, alerting systems, etc.) with no write collisions
 - **Automated inbox** -- `_automated_inbox.md` provides an append-only channel for machine-generated entries
@@ -44,7 +44,9 @@ knowledge/
 ├── systems/
 ├── meetings/
 ├── links/
-└── plans/
+├── plans/
+├── modules/
+└── snippets/
 ```
 
 Each entity file uses YAML frontmatter for structured metadata and Markdown for human-readable content.
@@ -91,7 +93,7 @@ node scripts/extract.js /path/to/source-dir --json
 
 ## Reference files
 
-- `references/templates.md` -- frontmatter and content templates for all 11 entity types
+- `references/templates.md` -- frontmatter and content templates for all 13 entity types
 - `references/types.ts` -- TypeScript interfaces for frontmatter validation
 - `references/inboxes.md` -- detailed inbox, drops, and automated inbox documentation
 - `references/maintenance.md` -- review, archive, and link verification workflows

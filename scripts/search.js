@@ -38,7 +38,7 @@ Usage:
 
 Options:
   --tag <tagname>   Filter to files with this tag
-  --type <type>     Filter by type (person, event, topic, responsibility, fact, decision, project, system, meeting-series, link, plan)
+  --type <type>     Filter by type (person, event, topic, responsibility, fact, decision, project, system, meeting-series, link, plan, module, snippet)
   --related         Also surface files that reference matched files in 'related:'
   --context <n>     Lines of context around matches (default: 3)
   --include-archive Include archived files in search

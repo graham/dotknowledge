@@ -1,6 +1,6 @@
 ---
 name: knowledge-keeper
-description: Track and manage persistent knowledge across sessions using a structured file system. Use this skill whenever the user wants to record, look up, or manage any kind of knowledge — people, events, facts, topics, responsibilities, decisions, projects, systems, meeting series, links, or plans (deferred execution plans for future sessions). Trigger on phrases like "remember that", "keep track of", "note that", "who is responsible for", "what do we know about", "log this", "add to my knowledge base", "look up", "track this person", "record this decision", "save this link", "bookmark this", "process inbox", "process drops", "knowledge status", "daily briefing", "morning briefing", "init knowledge base", "save this plan", "defer this", "execute plan", "pick up plan", "self-meta-update", "track event", "tracked events", "what's coming up", "upcoming events", "days until", "days since", "extract knowledge from", "scan this directory", "import knowledge from", or any request to record or retrieve structured information.
+description: Track and manage persistent knowledge across sessions using a structured file system. Use this skill whenever the user wants to record, look up, or manage any kind of knowledge — people, events, facts, topics, responsibilities, decisions, projects, systems, meeting series, links, plans (deferred execution plans for future sessions), modules (libraries, packages, frameworks, SDKs), or snippets (reusable code fragments, command recipes, config patterns). Trigger on phrases like "remember that", "keep track of", "note that", "who is responsible for", "what do we know about", "log this", "add to my knowledge base", "look up", "track this person", "record this decision", "save this link", "bookmark this", "process inbox", "process drops", "knowledge status", "daily briefing", "morning briefing", "init knowledge base", "save this plan", "defer this", "execute plan", "pick up plan", "self-meta-update", "track event", "tracked events", "what's coming up", "upcoming events", "days until", "days since", "extract knowledge from", "scan this directory", "import knowledge from", "track this module", "save this snippet", or any request to record or retrieve structured information.
 ---
 
 # Knowledge Keeper
@@ -66,7 +66,9 @@ knowledge/
 ├── systems/
 ├── meetings/
 ├── links/
-└── plans/
+├── plans/
+├── modules/
+└── snippets/
 ```
 
 **Naming rules:**
@@ -114,7 +116,7 @@ Append a new entry to `knowledge/_inbox.md`. Each entry is a fenced block:
 ```markdown
 ## <brief title>
 - **captured:** YYYY-MM-DD
-- **intent:** <best-guess type: person | event | topic | responsibility | fact | decision | project | system | meeting-series | link | plan>
+- **intent:** <best-guess type: person | event | topic | responsibility | fact | decision | project | system | meeting-series | link | plan | module | snippet>
 - **target:** <existing filename if updating, or "new" if creating>
 
 <raw content>
@@ -171,6 +173,8 @@ For each inbox entry:
    | A recurring meeting | `meetings/` | meeting-series |
    | A web resource, URL, or bookmark | `links/` | link |
    | A deferred execution plan | `plans/` | plan |
+   | A library, package, framework, or SDK | `modules/` | module |
+   | A reusable code fragment or command recipe | `snippets/` | snippet |
    | A pending item for a person/meeting | append to existing file | n/a |
 
 2. **Search for duplicates:**
@@ -440,6 +444,8 @@ When `list-files.js` shows a file over 500 lines:
 |---|---|
 | `people/alice-chen.md` (huge) | Keep summary, move verbose sections to `people/alice-chen/` directory |
 | `topics/deployment.md` (huge) | Split into `deployment-overview.md` + `deployment-kubernetes.md` + etc. |
+| `modules/react.md` (huge) | Split into `modules/react/` directory with `overview.md`, `hooks.md`, `patterns.md`, etc. |
+| `snippets/docker-recipes.md` (huge) | Split into individual snippet files: `docker-build.md`, `docker-compose-dev.md`, etc. |
 | `events/2024-q1-offsite.md` (huge) | Extract action items to `responsibilities/`, keep event as summary |
 
 Always add a `see-also` note in the original file pointing to new files.
@@ -537,6 +543,8 @@ knowledge/systems/
 knowledge/meetings/
 knowledge/links/
 knowledge/plans/
+knowledge/modules/
+knowledge/snippets/
 knowledge/_tracked.md
 ```
 

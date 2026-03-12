@@ -59,7 +59,7 @@ const STALE_DAYS = 90;
 // -- --fix-index ---------------------------------------------------------------
 
 function generateIndex(allFiles, knowledgeDir) {
-  const typeGroups = { person: [], event: [], topic: [], responsibility: [], fact: [], decision: [], project: [], system: [], 'meeting-series': [], link: [], plan: [], other: [] };
+  const typeGroups = { person: [], event: [], topic: [], responsibility: [], fact: [], decision: [], project: [], system: [], 'meeting-series': [], link: [], plan: [], module: [], snippet: [], other: [] };
 
   for (const filePath of allFiles) {
     const relToKnowledge = path.relative(knowledgeDir, filePath);
@@ -89,6 +89,8 @@ function generateIndex(allFiles, knowledgeDir) {
     ['Meetings', typeGroups['meeting-series']],
     ['Links', typeGroups.link],
     ['Plans', typeGroups.plan],
+    ['Modules', typeGroups.module],
+    ['Snippets', typeGroups.snippet],
     ['Other', typeGroups.other],
   ];
 
